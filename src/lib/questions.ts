@@ -92,10 +92,10 @@ export const QUESTIONS: Question[] = [
     category: 'cad',
     prompt: 'Which one of the following is true for GlideUser (g_user) methods?',
     options: [
+      'Can be used in Client Scripts and UI Policies only',
       'Can be used in Client Scripts, UI Policies, and UI Actions',
       'Can be used in Business Rules, and Scripts Includes',
       'Can be used in Business Rules only',
-      'Can be used in Client Scripts and UI Policies only',
     ],
     fact: '',
   },
