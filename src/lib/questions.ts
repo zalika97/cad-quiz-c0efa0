@@ -1,4 +1,4 @@
-export type CategoryId = 'science' | 'geography' | 'history' | 'arts' | 'mixed'
+export type CategoryId = 'cad'
 
 export interface Question {
   id: string
@@ -20,333 +20,155 @@ export interface Category {
 
 export const CATEGORIES: Category[] = [
   {
-    id: 'mixed',
-    name: 'Mixed Bag',
-    blurb: 'Ten questions from every topic',
-    emoji: '🎲',
+    id: 'cad',
+    name: 'CAD Exam Prep',
+    blurb: 'ServiceNow CAD practice questions',
+    emoji: '📘',
     tone: 'bg-primary text-primary-foreground',
-  },
-  {
-    id: 'science',
-    name: 'Science',
-    blurb: 'Atoms, planets, and the human body',
-    emoji: '🔬',
-    tone: 'bg-accent text-accent-foreground',
-  },
-  {
-    id: 'geography',
-    name: 'Geography',
-    blurb: 'Capitals, oceans, and landmarks',
-    emoji: '🌍',
-    tone: 'bg-success text-success-foreground',
-  },
-  {
-    id: 'history',
-    name: 'History',
-    blurb: 'Moments that changed the world',
-    emoji: '🏛️',
-    tone: 'bg-secondary text-secondary-foreground',
-  },
-  {
-    id: 'arts',
-    name: 'Arts & Words',
-    blurb: 'Painters, poets, and music',
-    emoji: '🎨',
-    tone: 'bg-card text-card-foreground',
   },
 ]
 
 export const ROUND_LENGTH: Record<CategoryId, number> = {
-  mixed: 10,
-  science: 8,
-  geography: 8,
-  history: 8,
-  arts: 8,
+  cad: 48,
 }
 
 export const QUESTIONS: Question[] = [
-  // Science
   {
-    id: 'sci-1',
-    category: 'science',
-    prompt: 'Which gas do plants take in from the air to make food?',
-    options: ['Carbon dioxide', 'Oxygen', 'Nitrogen', 'Helium'],
-    fact: 'During photosynthesis, plants turn carbon dioxide and water into sugar, releasing oxygen as a by-product.',
-  },
-  {
-    id: 'sci-2',
-    category: 'science',
-    prompt: 'What is the hardest natural substance on Earth?',
-    options: ['Diamond', 'Quartz', 'Granite', 'Iron'],
-    fact: 'Diamond is pure carbon arranged in a rigid crystal lattice, scoring a perfect 10 on the Mohs hardness scale.',
-  },
-  {
-    id: 'sci-3',
-    category: 'science',
-    prompt: 'How many bones are in the adult human body?',
-    options: ['206', '186', '226', '256'],
-    fact: 'Babies are born with around 300 bones; many fuse together as we grow, leaving 206.',
-  },
-  {
-    id: 'sci-4',
-    category: 'science',
-    prompt: 'Which planet is known as the Red Planet?',
-    options: ['Mars', 'Venus', 'Jupiter', 'Mercury'],
-    fact: 'Iron oxide (rust) in the Martian soil gives the planet its reddish color.',
-  },
-  {
-    id: 'sci-5',
-    category: 'science',
-    prompt: 'What is the chemical symbol for gold?',
-    options: ['Au', 'Ag', 'Gd', 'Go'],
-    fact: '"Au" comes from the Latin word for gold, aurum. Ag is silver.',
-  },
-  {
-    id: 'sci-6',
-    category: 'science',
-    prompt: 'Roughly how fast does light travel in a vacuum?',
+    id: 'cad-1',
+    category: 'cad',
+    prompt: 'Which one of the following is NOT a UI Action type?',
     options: [
-      '300,000 km per second',
-      '30,000 km per second',
-      '3,000 km per second',
-      '3,000,000 km per second',
+      'Form choice',
+      'Form button',
+      'List banner button',
+      'List choice',
     ],
-    fact: 'Light from the Sun takes about 8 minutes and 20 seconds to reach Earth.',
-  },
-  {
-    id: 'sci-7',
-    category: 'science',
-    prompt: 'Which part of an animal cell holds most of its DNA?',
-    options: ['Nucleus', 'Ribosome', 'Cell membrane', 'Cytoplasm'],
-    fact: 'The nucleus acts as the cell’s control center, storing DNA packed into chromosomes.',
-  },
-  {
-    id: 'sci-8',
-    category: 'science',
-    prompt: 'What is the largest planet in our solar system?',
-    options: ['Jupiter', 'Saturn', 'Neptune', 'Earth'],
-    fact: 'Jupiter is so big that more than 1,300 Earths could fit inside it.',
+    fact: '',
   },
 
-  // Geography
   {
-    id: 'geo-1',
-    category: 'geography',
-    prompt: 'What is the capital city of Australia?',
-    options: ['Canberra', 'Sydney', 'Melbourne', 'Perth'],
-    fact: 'Canberra was purpose-built as a compromise between rivals Sydney and Melbourne.',
-  },
-  {
-    id: 'geo-2',
-    category: 'geography',
-    prompt: 'Which is the largest ocean on Earth?',
-    options: ['Pacific', 'Atlantic', 'Indian', 'Arctic'],
-    fact: 'The Pacific covers about a third of the planet’s surface — more than all land combined.',
-  },
-  {
-    id: 'geo-3',
-    category: 'geography',
-    prompt: 'Which city stretches across two continents?',
-    options: ['Istanbul', 'Cairo', 'Athens', 'Rome'],
-    fact: 'The Bosphorus Strait splits Istanbul between Europe and Asia.',
-  },
-  {
-    id: 'geo-4',
-    category: 'geography',
-    prompt: 'What is the smallest country in the world by area?',
-    options: ['Vatican City', 'Monaco', 'San Marino', 'Liechtenstein'],
-    fact: 'Vatican City covers about 0.44 km² — smaller than many city parks.',
-  },
-  {
-    id: 'geo-5',
-    category: 'geography',
-    prompt: 'In which country would you find Machu Picchu?',
-    options: ['Peru', 'Mexico', 'Chile', 'Colombia'],
-    fact: 'The 15th-century Inca citadel sits high in the Andes, about 2,430 m above sea level.',
-  },
-  {
-    id: 'geo-6',
-    category: 'geography',
-    prompt: 'What is the largest hot desert in the world?',
-    options: ['Sahara', 'Gobi', 'Kalahari', 'Mojave'],
-    fact: 'The Sahara is roughly the size of the United States. Antarctica is the largest desert overall — a cold one.',
-  },
-  {
-    id: 'geo-7',
-    category: 'geography',
-    prompt:
-      'Mount Everest sits on the border of Nepal and which other country?',
-    options: ['China', 'India', 'Bhutan', 'Pakistan'],
-    fact: 'The summit lies on the border between Nepal and the Tibet region of China.',
-  },
-  {
-    id: 'geo-8',
-    category: 'geography',
-    prompt: 'Which river flows through Paris?',
-    options: ['Seine', 'Thames', 'Danube', 'Rhine'],
-    fact: 'Paris has 37 bridges crossing the Seine, the oldest standing one ironically called the Pont Neuf — the "New Bridge".',
+    id: 'cad-2',
+    category: 'cad',
+    prompt: 'Which objects can be used in Inbound Action scripts?',
+    options: [
+      'Event',
+      'Email',
+      'Current',
+      'Producer',
+    ],
+    fact: '',
   },
 
-  // History
   {
-    id: 'his-1',
-    category: 'history',
-    prompt: 'In what year did humans first walk on the Moon?',
-    options: ['1969', '1965', '1972', '1959'],
-    fact: 'Neil Armstrong and Buzz Aldrin landed with Apollo 11 on 20 July 1969.',
-  },
-  {
-    id: 'his-2',
-    category: 'history',
-    prompt: 'Who was the first President of the United States?',
-    options: [
-      'George Washington',
-      'Thomas Jefferson',
-      'Abraham Lincoln',
-      'John Adams',
-    ],
-    fact: 'Washington took office in 1789 and served two terms.',
-  },
-  {
-    id: 'his-3',
-    category: 'history',
-    prompt: 'In which year did the Berlin Wall fall?',
-    options: ['1989', '1991', '1985', '1961'],
-    fact: 'The wall opened on 9 November 1989; Germany reunified less than a year later.',
-  },
-  {
-    id: 'his-4',
-    category: 'history',
-    prompt: 'In which year did the Titanic sink?',
-    options: ['1912', '1905', '1921', '1898'],
-    fact: 'The ship struck an iceberg on its maiden voyage from Southampton to New York.',
-  },
-  {
-    id: 'his-5',
-    category: 'history',
-    prompt: 'Who was the first woman to win a Nobel Prize?',
-    options: [
-      'Marie Curie',
-      'Rosalind Franklin',
-      'Ada Lovelace',
-      'Florence Nightingale',
-    ],
-    fact: 'Marie Curie won in Physics in 1903 and again in Chemistry in 1911.',
-  },
-  {
-    id: 'his-6',
-    category: 'history',
+    id: 'cad-3',
+    category: 'cad',
     prompt:
-      'The Magna Carta, sealed in 1215, mainly limited the power of whom?',
+      "Which Report Type(s) can be created by right-clicking on a column header in a table's list?",
     options: [
-      'The English king',
-      'The Pope',
-      'French merchants',
-      'The Roman emperor',
+      'Bar Chart and Pie Chart',
+      'Bar Chart',
+      'Bar Chart, Pie Chart, and Histogram',
+      'Bar Chart, Pie Chart, Histogram, and Line',
     ],
-    fact: 'It established that the king was subject to the law — an idea that shaped later constitutions.',
-  },
-  {
-    id: 'his-7',
-    category: 'history',
-    prompt: 'Who introduced movable-type printing to Europe around 1440?',
-    options: [
-      'Johannes Gutenberg',
-      'Leonardo da Vinci',
-      'Galileo Galilei',
-      'Martin Luther',
-    ],
-    fact: 'Gutenberg’s press made books far cheaper, helping spread literacy across Europe.',
-  },
-  {
-    id: 'his-8',
-    category: 'history',
-    prompt: 'Which Wonder of the Ancient World stood in Alexandria, Egypt?',
-    options: [
-      'The Lighthouse',
-      'The Hanging Gardens',
-      'The Colossus',
-      'The Temple of Artemis',
-    ],
-    fact: 'The Pharos lighthouse guided ships for over 1,500 years before earthquakes toppled it.',
+    fact: '',
   },
 
-  // Arts & Words
   {
-    id: 'art-1',
-    category: 'arts',
-    prompt: 'Who painted the Mona Lisa?',
-    options: [
-      'Leonardo da Vinci',
-      'Michelangelo',
-      'Raphael',
-      'Vincent van Gogh',
-    ],
-    fact: 'Leonardo worked on the portrait for years; it now hangs behind glass in the Louvre.',
-  },
-  {
-    id: 'art-2',
-    category: 'arts',
-    prompt: 'How many strings does a standard guitar have?',
-    options: ['6', '4', '5', '8'],
-    fact: 'Standard tuning, low to high, is E–A–D–G–B–E.',
-  },
-  {
-    id: 'art-3',
-    category: 'arts',
-    prompt: 'Who wrote "Romeo and Juliet"?',
-    options: [
-      'William Shakespeare',
-      'Charles Dickens',
-      'Jane Austen',
-      'Geoffrey Chaucer',
-    ],
-    fact: 'Shakespeare wrote it in the mid-1590s, borrowing the plot from an earlier poem.',
-  },
-  {
-    id: 'art-4',
-    category: 'arts',
+    id: 'cad-4',
+    category: 'cad',
     prompt:
-      'Which composer kept writing masterpieces after losing his hearing?',
+      'What are some of the benefits of extending an existing table such as the Task table when creating a new application?',
     options: [
-      'Ludwig van Beethoven',
-      'Wolfgang Amadeus Mozart',
-      'Johann Sebastian Bach',
-      'Frédéric Chopin',
+      'a, b, and c',
+      'You can repurpose existing fields by simply changing the label.',
+      'Use existing fields with no modifications.',
+      'Existing logic from the parent table will be automatically applied to the new table.',
     ],
-    fact: 'Beethoven was almost completely deaf when he completed his Ninth Symphony.',
+    fact: '',
   },
+
   {
-    id: 'art-5',
-    category: 'arts',
-    prompt: 'In which city is the Louvre museum?',
-    options: ['Paris', 'Rome', 'Madrid', 'Vienna'],
-    fact: 'The Louvre began life as a royal fortress in the late 12th century.',
+    id: 'cad-5',
+    category: 'cad',
+    prompt: 'Which one of the following is true for GlideUser (g_user) methods?',
+    options: [
+      'Can be used in Client Scripts, UI Policies, and UI Actions',
+      'Can be used in Business Rules, and Scripts Includes',
+      'Can be used in Business Rules only',
+      'Can be used in Client Scripts and UI Policies only',
+    ],
+    fact: '',
   },
+
   {
-    id: 'art-6',
-    category: 'arts',
-    prompt: 'The haiku form of poetry comes from which country?',
-    options: ['Japan', 'China', 'Korea', 'India'],
-    fact: 'A traditional haiku has three lines of 5, 7, and 5 syllables.',
-  },
-  {
-    id: 'art-7',
-    category: 'arts',
+    id: 'cad-6',
+    category: 'cad',
     prompt:
-      'What do you call a word that reads the same backwards, like "level"?',
-    options: ['Palindrome', 'Anagram', 'Homonym', 'Acronym'],
-    fact: 'The word comes from Greek, meaning "running back again".',
+      'What is the maximum number of test cases that can be added to a suite in ATF ?',
+    options: [
+      'There is no such limit. You can have one suite with many test cases.',
+      'The limit depends on the type of application - whether it is in global scope or custom scope',
+      'The limit depends on the ServiceNow instance version',
+      'The limit depends on the type of application - whether it is in global scope or custom scope and ServiceNow instance version',
+    ],
+    fact: '',
   },
+
   {
-    id: 'art-8',
-    category: 'arts',
-    prompt: 'Which instrument usually has 88 keys?',
-    options: ['Piano', 'Accordion', 'Harpsichord', 'Organ'],
-    fact: 'A modern piano has 52 white keys and 36 black keys.',
+    id: 'cad-7',
+    category: 'cad',
+    prompt:
+      'Which of the following are true for reports in ServiceNow? (Choose three.)',
+    options: [
+      'Can be a graphical representation of data.',
+      'Can be scheduled to be run and distributed by email.',
+      'Can be run on demand by authorized users.',
+      'Any user can see any report shared with them',
+    ],
+    fact: '',
+  },
+
+  {
+    id: 'cad-8',
+    category: 'cad',
+    prompt: 'What is a Module?',
+    options: [
+      'The functionality within an application menu such as opening a page in the content frame or a separate tab or window',
+      'A way of helping users quickly access information and services by filtering the items in the Application Navigator',
+      'A group of menus, or pages, providing related information and functionality to end-users',
+      'A web-based way of providing software to end-users',
+    ],
+    fact: '',
+  },
+
+  {
+    id: 'cad-9',
+    category: 'cad',
+    prompt:
+      'Which of the following statements are true for the Form Designer? (Choose three.)',
+    options: [
+      'To add a field to the form layout, drag the field from the Fields tab to the desired destination on the form.',
+      'To remove a field from the form layout, hover over the field to enable the Action buttons, and select the Delete (X) button.',
+      "To create a new field on a form's table, drag the appropriate data type from the Field Types tab to the form and then configure the new field",
+      'To add a section to the form layout, drag it from the Field Types tab to the desired destination on the form.',
+    ],
+    fact: '',
+  },
+
+  {
+    id: 'cad-10',
+    category: 'cad',
+    prompt:
+      'When creating new application files in a scoped application, cross scope access is turned on by default in which of the following?',
+    options: [
+      'Table',
+      'Workflow',
+      'Script Include',
+      'REST messages',
+    ],
+    fact: '',
   },
 ]
-
 export interface RoundQuestion {
   id: string
   prompt: string
