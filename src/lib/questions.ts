@@ -29,7 +29,7 @@ export const CATEGORIES: Category[] = [
 ]
 
 export const ROUND_LENGTH: Record<CategoryId, number> = {
-  cad: 48,
+  cad: 40,
 }
 
 export const QUESTIONS: Question[] = [
@@ -173,7 +173,7 @@ export interface RoundQuestion {
   id: string
   prompt: string
   options: string[]
-  correctIndexes: number[]
+  correctIndex: number
   fact: string
   category: Question['category']
 }
@@ -189,15 +189,11 @@ function shuffle<T>(items: readonly T[]): T[] {
 
 /** Builds a fresh, shuffled round. Call from an event handler, never during render. */
 export function buildRound(category: CategoryId): RoundQuestion[] {
-  const pool =
-    category === 'mixed'
-      ? QUESTIONS
-      : QUESTIONS.filter((q) => q.category === category)
-
-  return shuffle(pool)
+  return shuffle(QUESTIONS)
     .slice(0, ROUND_LENGTH[category])
     .map((q) => {
       const options = shuffle(q.options)
+
       return {
         id: q.id,
         prompt: q.prompt,
