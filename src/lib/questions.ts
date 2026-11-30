@@ -173,7 +173,7 @@ export interface RoundQuestion {
   id: string
   prompt: string
   options: string[]
-  correctIndex: number
+  correctIndexes: number[]
   fact: string
   category: Question['category']
 }
